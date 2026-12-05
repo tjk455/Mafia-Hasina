@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>App Maker</title>
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#000;--tx:#f4f4f5;--mu:#8e8e93;--ln:rgba(255,255,255,.1);--ink:#0b0b0c;--er:#ff7a72;--mt:linear-gradient(160deg,#fcfcfd 0%,#c9cbd0 50%,#e7e8ea 100%);--pn:linear-gradient(180deg,#2c2c2f 0%,#1c1c1f 100%);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+html{background:radial-gradient(720px 380px at 50% -6%,#1c1c1f 0,transparent 70%) no-repeat,var(--bg)}
+body{font:16px/1.5 ui-rounded,"SF Pro Rounded",Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto;padding:calc(36px + env(safe-area-inset-top)) 22px calc(44px + env(safe-area-inset-bottom))}
+.hd{text-align:center;margin-bottom:30px}
+.mark{display:grid;place-items:center;width:96px;height:96px;margin:0 auto 20px;border-radius:28px;background:var(--pn);box-shadow:0 0 0 1px rgba(255,255,255,.05),inset 0 2px 8px rgba(255,255,255,.14),0 26px 50px rgba(0,0,0,.75)}
+.mark svg{display:block;filter:drop-shadow(0 0 8px rgba(255,255,255,.22))}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.025em;font-weight:750}
+.sub{color:var(--mu);margin:8px auto 0;max-width:30ch}
+.mu,small,.hint{color:var(--mu)}
+.card{position:relative;display:grid;gap:18px;padding:24px 20px;border-radius:32px;background:var(--pn);box-shadow:0 0 0 1px rgba(255,255,255,.05),0 44px 90px rgba(0,0,0,.85)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 2px 7px rgba(255,255,255,.13),inset 0 0 30px rgba(255,255,255,.02);pointer-events:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:#0e0e10;box-shadow:inset 0 1px 4px rgba(0,0,0,.7)}
+.tabs button{border:0;background:none;color:var(--mu);padding:11px;border-radius:12px;font-weight:700;transition:.15s}
+.tabs button.on{background:var(--mt);color:var(--ink);box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 #fff}
+.drop{display:grid;justify-items:center;gap:2px;text-align:center;padding:30px 14px;border:1.5px dashed rgba(255,255,255,.2);border-radius:18px;background:rgba(255,255,255,.025);cursor:pointer;transition:.15s}
+.drop:hover,.drop.ov{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.06)}
+.drop b{word-break:break-all}
+label,.lb{display:grid;gap:7px;font-size:14px;font-weight:700;color:#d8d8dc}
+.in{width:100%;padding:13px 15px;border:1px solid var(--ln);border-radius:13px;background:#0e0e10;color:var(--tx);font:inherit;font-weight:400;box-shadow:inset 0 1px 4px rgba(0,0,0,.7);transition:.15s}
+.in::placeholder{color:#5f5f66}
+.in:focus{outline:0;border-color:rgba(255,255,255,.6);box-shadow:inset 0 1px 4px rgba(0,0,0,.7),0 0 0 3px rgba(255,255,255,.12)}
+.hint{font-size:13px;font-weight:400}
+.id{display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:center}
+#pv{width:88px;height:88px;border-radius:24%;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 16px 36px rgba(0,0,0,.75)}
+.idr{display:grid;gap:10px}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=color]{width:44px;height:40px;border:1px solid var(--ln);border-radius:12px;background:#0e0e10;padding:3px;cursor:pointer}
+.lnk{border:1px solid var(--ln);background:rgba(255,255,255,.06);color:var(--tx);border-radius:12px;padding:9px 13px;font-size:14px;font-weight:600}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:15px;font-weight:800;color:var(--ink);background:var(--mt);text-align:center;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.6),inset 0 1px 0 #fff,inset 0 -2px 4px rgba(0,0,0,.16);transition:transform .12s}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.6}
+.err{color:var(--er);font-size:14px;font-weight:600}
+.err:empty{display:none}
+h2{font-size:18px;margin:36px 0 4px}
+.list{margin-top:12px;display:grid;gap:10px}
+.item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:18px;background:var(--pn);box-shadow:0 0 0 1px rgba(255,255,255,.05),inset 0 1px 0 rgba(255,255,255,.1),0 10px 24px rgba(0,0,0,.5)}
+.item img{width:46px;height:46px;border-radius:24%;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.item div{flex:1;min-width:0}
+.item b,.item small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item button{border:1px solid var(--ln);background:rgba(255,255,255,.06);border-radius:11px;padding:8px 13px;font-weight:600}
+.item .o{background:var(--mt);color:var(--ink);border-color:transparent;font-weight:800}
+#view{display:flex;flex-direction:column;height:100vh;height:100dvh;background:#fff}
+#bar{display:flex;align-items:center;gap:8px;padding:calc(9px + env(safe-area-inset-top)) 12px 9px;background:rgba(20,20,22,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--tx);border-bottom:1px solid var(--ln);font-size:14px;font-weight:600}
+#bar span{flex:1}
+#bar button{border:0;border-radius:11px;padding:8px 15px;font-weight:800;background:var(--mt);color:var(--ink)}
+#bar button#bx{background:none;color:var(--mu);padding:8px}
+#fr{flex:1;width:100%;border:0;background:#fff}
+#sp{flex:1;display:grid;align-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;background:radial-gradient(600px 380px at 50% 0,#1c1c1f 0,transparent 70%),var(--bg);color:var(--tx)}
+#sp img{width:96px;height:96px;border-radius:24%;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 22px 50px rgba(0,0,0,.8)}
+#sp .btn{width:auto;padding:14px 34px}
+#fab{position:fixed;left:calc(10px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(20,20,22,.85);color:#fff;font-size:18px;opacity:.45;z-index:9;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#fab:hover,#fab:focus-visible{opacity:1}
+#menu{position:fixed;left:calc(10px + env(safe-area-inset-left));bottom:calc(54px + env(safe-area-inset-bottom));background:rgba(24,24,27,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--ln);border-radius:16px;padding:6px;min-width:200px;box-shadow:0 14px 40px rgba(0,0,0,.6);z-index:10;display:grid}
+#menu button{border:0;background:none;color:var(--tx);text-align:left;padding:12px;border-radius:10px}
+#menu button:hover{background:rgba(255,255,255,.08)}
+dialog{border:0;border-radius:26px;padding:22px;background:var(--pn);color:var(--tx);max-width:340px;margin:auto;box-shadow:0 0 0 1px rgba(255,255,255,.08),inset 0 2px 7px rgba(255,255,255,.12),0 30px 80px rgba(0,0,0,.85)}
+dialog::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog p{margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<main id="home" class="wrap" hidden>
+  <header class="hd">
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" width="54" height="54"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b4b7bc"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f5f6"/><stop offset=".55" stop-color="#bfc2c7"/><stop offset="1" stop-color="#6c6e73"/></linearGradient></defs><polygon points="21,5 80,5 80,34 48.5,34" fill="url(#g1)"/><polygon points="20,37.5 51,37.5 79,66 48.5,66 48.5,95 20,69.6" fill="url(#g2)"/></svg></div>
+    <h1>App Maker</h1>
+    <p class="sub">Turn an HTML file or a website into an app on your home screen.</p>
+    <p class="hint" id="tip" style="margin-top:12px" hidden>To install a new app, open this page in your browser, not from an installed app.</p>
+  </header>
+  <div class="card">
+    <div class="tabs"><button class="on" data-t="file">HTML file</button><button data-t="link">Web link</button></div>
+    <div id="p-file">
+      <label class="drop" id="drop"><input type="file" id="f" accept=".html,.htm,text/html" hidden>
+        <b id="fn">Choose an HTML file</b><span class="mu" id="fs">or drop it here (one file, CSS and JS inside)</span></label>
+    </div>
+    <div id="p-link" hidden>
+      <label>Website address<input class="in" id="u" type="url" inputmode="url" placeholder="example.com" autocomplete="off" autocapitalize="off"></label>
+      <p class="hint" id="uh">If a site stays blank, tap the ⋯ button in the app and choose “Open site directly”.</p>
+    </div>
+    <div class="id">
+      <canvas id="pv" width="96" height="96" aria-label="Icon preview"></canvas>
+      <div class="idr">
+        <label>App name<input class="in" id="n" maxlength="30" placeholder="My app" autocomplete="off"></label>
+        <div class="tools">
+          <input type="color" id="c" value="#232326" aria-label="Icon color">
+          <label class="lnk" style="display:block;cursor:pointer">Use my own image<input type="file" id="i" accept="image/*" hidden></label>
+        </div>
+      </div>
+    </div>
+    <button class="btn" id="go">Create app</button>
+    <p class="err" id="er" role="alert"></p>
+  </div>
+  <h2>My apps</h2>
+  <p class="mu" style="font-size:14px">Saved on this device only.</p>
+  <div class="list" id="list"></div>
+</main>
+
+<div id="view" hidden>
+  <div id="bar" hidden><span>Add this app to your home screen</span><button id="bi">Install</button><button id="bx" aria-label="Dismiss">✕</button></div>
+  <iframe id="fr" allow="camera; microphone; geolocation; fullscreen; clipboard-read; clipboard-write; autoplay; payment; web-share" allowfullscreen></iframe>
+  <div id="sp" hidden><img id="spi" alt=""><h1 id="spn" style="font-size:24px"></h1><p class="mu">This site can’t open inside an app window, so it opens directly.</p><a class="btn" id="spo">Open site</a></div>
+  <button id="fab" aria-label="App menu">⋯</button>
+  <div id="menu" hidden>
+    <button id="m-i">Install app</button><button id="m-r">Reload</button><button id="m-d">Open site directly</button><button id="m-h">My apps</button>
+  </div>
+</div>
+
+<dialog id="dlg"><form method="dialog"><p id="dm"></p><button class="btn">OK</button></form></dialog>
+
+<script>
+const $=s=>document.querySelector(s),base=location.origin+location.pathname;
+const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const BL=new Set('google youtube facebook instagram twitter linkedin github whatsapp netflix amazon reddit tiktok paypal discord telegram pinterest spotify microsoft outlook zoom apple openai chatgpt'.split(' '));
+const blocked=h=>/(^|\.)x\.com$/.test(h)||h.split('.').some(p=>BL.has(p));
+let cur='file',html='',custom=null,nameAuto=true,dp=null,app=null;
+const say=m=>{$('#dm').textContent=m;$('#dlg').showModal()};
+const er=m=>{$('#er').textContent=m||''};
+
+/* ---------- storage (IndexedDB) ---------- */
+const DB=()=>new Promise((ok,no)=>{const r=indexedDB.open('app-maker',1);r.onupgradeneeded=()=>r.result.createObjectStore('a',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=async(m,f)=>{const d=await DB();return new Promise((ok,no)=>{const t=d.transaction('a',m),q=f(t.objectStore('a'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)})};
+const put=a=>tx('readwrite',s=>s.put(a)),get=id=>tx('readonly',s=>s.get(id)),del=id=>tx('readwrite',s=>s.delete(id)),all=()=>tx('readonly',s=>s.getAll());
+
+/* ---------- icon ---------- */
+function draw(cv,sz,name,color,img){
+  cv.width=cv.height=sz;const g=cv.getContext('2d');g.fillStyle=color;g.fillRect(0,0,sz,sz);
+  if(img&&img.width){const s=Math.min(img.width,img.height);g.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,sz,sz)}
+  else{g.fillStyle='#fff';g.font='800 '+sz*.5+'px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText([...(name||'A')][0].toUpperCase(),sz/2,sz*.53)}
+}
+const icon=(sz,n,c,im)=>{const cv=document.createElement('canvas');draw(cv,sz,n,c,im);return cv.toDataURL('image/png')};
+const prev=()=>draw($('#pv'),96,$('#n').value.trim(),$('#c').value,custom);
+
+/* ---------- create screen ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  cur=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  $('#p-file').hidden=cur!=='file';$('#p-link').hidden=cur!=='link';er('')});
+async function pick(f){
+  if(!f)return;er('');
+  if(!/\.html?$/i.test(f.name)&&!/html/.test(f.type))return er('Choose a .html file.');
+  try{html=await f.text()}catch(e){return er('Could not read that file.')}
+  $('#fn').textContent='✓ '+f.name;$('#fs').textContent='Tap to choose a different file';
+  const d=new DOMParser().parseFromString(html,'text/html'),tc=(d.querySelector('meta[name=theme-color]')||{}).content||'';
+  if(/^#[0-9a-f]{6}$/i.test(tc))$('#c').value=tc;
+  if(nameAuto)$('#n').value=(d.title.trim()||f.name.replace(/\.html?$/i,'')).slice(0,30);
+  prev();
+}
+$('#f').onchange=e=>pick(e.target.files[0]);
+const dz=$('#drop');
+dz.ondragover=e=>{e.preventDefault();dz.classList.add('ov')};
+dz.ondragleave=()=>dz.classList.remove('ov');
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove('ov');pick(e.dataTransfer.files[0])};
+$('#u').oninput=()=>{
+  const v=$('#u').value.trim();let h='';
+  try{h=new URL(/^[a-z]+:\/\//i.test(v)?v:'https://'+v).hostname}catch(e){}
+  $('#uh').textContent=h&&blocked(h)?'⚠ This site blocks app windows, so the app will open it directly.':'If a site stays blank, tap the ⋯ button in the app and choose “Open site directly”.';
+  if(h&&nameAuto){const s=h.replace(/^www\./,'').split('.')[0];$('#n').value=s.charAt(0).toUpperCase()+s.slice(1)}
+  prev();
+};
+$('#n').oninput=()=>{nameAuto=false;prev()};
+$('#c').oninput=prev;
+$('#i').onchange=e=>{
+  const f=e.target.files[0];if(!f){custom=null;return prev()}
+  const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{custom=im;prev()};im.onerror=()=>er('Could not read that image.');im.src=r.result};
+  r.readAsDataURL(f);
+};
+$('#go').onclick=async()=>{
+  er('');
+  const a={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:cur,created:Date.now()};
+  if(cur==='file'){if(!html)return er('Choose an HTML file first.');a.html=html}
+  else{
+    let v=$('#u').value.trim();if(!v)return er('Enter a website address first.');
+    if(!/^[a-z]+:\/\//i.test(v))v='https://'+v;
+    let u;try{u=new URL(v)}catch(e){return er('That address doesn’t look right.')}
+    if(!/^https?:$/.test(u.protocol))return er('Only http and https addresses work.');
+    if(u.protocol==='http:'&&u.port==='')u.protocol='https:';
+    a.url=u.href;a.direct=blocked(u.hostname);
+  }
+  a.name=$('#n').value.trim()||(cur==='link'?new URL(a.url).hostname.replace(/^www\./,''):'My app');
+  a.color=$('#c').value;a.i192=icon(192,a.name,a.color,custom);a.i512=icon(512,a.name,a.color,custom);
+  $('#go').disabled=true;$('#go').textContent='Creating…';
+  try{await put(a);location.href=base+'?app='+a.id}
+  catch(e){$('#go').disabled=false;$('#go').textContent='Create app';er('Could not save. Close private mode or allow site storage, then try again.')}
+};
+async function renderList(){
+  let l=[];try{l=await all()}catch(e){}
+  l.sort((a,b)=>b.created-a.created);
+  const box=$('#list');box.innerHTML=l.length?'':'<p class="mu">No apps yet. Create your first one above.</p>';
+  l.forEach(a=>{
+    const d=document.createElement('div');d.className='item';
+    d.innerHTML='<img alt=""><div><b></b><small></small></div><button class="o">Open</button><button class="d" aria-label="Delete">✕</button>';
+    d.querySelector('img').src=a.i192;d.querySelector('b').textContent=a.name;
+    d.querySelector('small').textContent=a.type==='link'?new URL(a.url).hostname:'HTML file';
+    d.querySelector('.o').onclick=()=>location.href=base+'?app='+a.id;
+    d.querySelector('.d').onclick=async()=>{if(confirm('Delete “'+a.name+'”?')){await del(a.id);renderList()}};
+    box.append(d);
+  });
+}
+function home(){$('#home').hidden=false;$('#tip').hidden=!sa;prev();renderList()}
+
+/* ---------- app screen ---------- */
+async function openApp(id){
+  let a=null;try{a=await get(id)}catch(e){}
+  if(!a){history.replaceState(null,'',base);home();return say('This app isn’t saved on this device. Create it here and it will be ready in seconds.')}
+  app=a;document.title=a.name;
+  const man={id:base+'?app='+a.id,name:a.name,short_name:a.name.slice(0,12),start_url:base+'?app='+a.id,display:'standalone',background_color:a.color,theme_color:a.color,
+    icons:[{src:a.i192,sizes:'192x192',type:'image/png',purpose:'any'},{src:a.i512,sizes:'512x512',type:'image/png',purpose:'any'},{src:a.i512,sizes:'512x512',type:'image/png',purpose:'maskable'}]};
+  const L=(rel,href)=>{const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)};
+  L('manifest',URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'})));
+  L('apple-touch-icon',a.i512);
+  const m=document.createElement('meta');m.name='apple-mobile-web-app-title';m.content=a.name;document.head.append(m);
+  $('meta[name=theme-color]').content=a.color;
+  $('#view').hidden=false;$('#bar').hidden=sa;$('#m-i').hidden=sa;
+  const direct=a.type==='link'&&a.direct;
+  $('#m-d').hidden=a.type!=='link'||direct;$('#m-r').hidden=direct;
+  if(direct){
+    if(sa){location.replace(a.url);return}
+    $('#fr').hidden=true;$('#sp').hidden=false;$('#spi').src=a.i192;$('#spn').textContent=a.name;$('#spo').href=a.url;
+  }else $('#fr').src=a.type==='file'?URL.createObjectURL(new Blob([a.html],{type:'text/html;charset=utf-8'})):a.url;
+}
+function inst(){
+  if(dp){dp.prompt();dp.userChoice.finally(()=>dp=null)}
+  else say(ios?'In Safari, tap the Share button, then “Add to Home Screen”.':'Open your browser menu (⋮) and tap “Install app” or “Add to Home screen”.');
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+addEventListener('appinstalled',()=>{$('#bar').hidden=true});
+$('#bi').onclick=inst;$('#m-i').onclick=inst;
+$('#bx').onclick=()=>$('#bar').hidden=true;
+$('#fab').onclick=()=>$('#menu').hidden=!$('#menu').hidden;
+$('#menu').onclick=()=>$('#menu').hidden=true;
+$('#m-r').onclick=()=>{$('#fr').src=$('#fr').src};
+$('#m-d').onclick=async()=>{app.direct=true;try{await put(app)}catch(e){}location.href=app.url};
+$('#m-h').onclick=()=>location.href=base;
+
+/* ---------- start ---------- */
+const id=new URLSearchParams(location.search).get('app');
+id?openApp(id):home();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
